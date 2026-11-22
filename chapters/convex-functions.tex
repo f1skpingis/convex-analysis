@@ -216,6 +216,69 @@ In other words, concavity models the effect of satiation.}
     \[
         x^2_1/x_2 \geq \alpha
     \]
-    are epigraphs of a concave function so not convex.
+    are epigraphs of a concave function ($\sqrt{x}$) so not convex.
     The function is only convex and quasiconvex.
+    \item The Hessian is 
+    \[
+        \nabla^2 f(x_1, x_2) = -\alpha(1 - \alpha) x^\alpha_1x_2^{1 - \alpha} \begin{bmatrix}
+            1/x_1 \\
+            1/x_2 
+        \end{bmatrix}\begin{bmatrix}
+            1/x_1 & 1/x_2
+        \end{bmatrix} \preceq 0
+    \] 
+    It is thus concave and quasiconcave. 
+    To show that $f$ is not quasiconvex, consider its sublevel sets
+for $k > 0$:
+\[
+    x_1^\alpha x_2^{1-\alpha} \leq k
+    \iff
+    x_2 \leq k^{1/(1-\alpha)}x_1^{-\alpha/(1-\alpha)}
+    =: g(x_1).
+\]
+Since $0 < \alpha < 1$, $g$ is strictly convex on
+$\mathbb{R}_{++}$.
+
+Choose two distinct points on the boundary,
+$a = (u,g(u))$ and $b = (v,g(v))$, where $u \neq v$.
+By strict convexity,
+\[
+    g\left(\frac{u+v}{2}\right)
+    < \frac{g(u)+g(v)}{2}.
+\]
+Hence $(a+b)/2$ lies outside the sublevel set,
+although both $a$ and $b$ belong to it.
+The sublevel set is therefore nonconvex, and
+$f$ is not convex nor quasiconvex.
+\end{enumerate}
+
+\subsubsection{CO: 3.24}
+\textbf{Some functions on the probability simplex. Let $x$ ber a real-values random variable which takes values in $\{a_1, \dots, a_n\}$ where $a_1 \le \dots \le a_n$, with $\textbf{prob}(x = a_i) = p_i, \> i = 1,\dots,n$. 
+For each of the following functions of p (on the probability simplex $\{p \in \mathbb{R}_+^n\mid \boldsymbol{1}^T p = 1\}$), determine if the function is convex, concave, quasiconvex or quasiconcave.}
+\begin{enumerate}[label=(\alph*)]
+    \item The expectation $\mathbf{E}x$ is
+    \[
+        \mathbf{E}x = \sum_{i=1}^n a_ip_i.
+    \]
+    This is an affine function and is thus all four.
+    \item The probability that $x > \alpha$. 
+    This is 
+    \[
+    \mathbf{prob}(x > \alpha) = \sum_{\{i \in [1,n] \mid a_i > \alpha\}} p_i
+    \]
+    which is once again an affine function of $p$.
+    That means it is all four.
+    \item For the same reason as the previous two, all four.
+    \item The negative entropy is convex, since the Hessian is $H(p) = \operatorname{diag}(1/p_i)$ which is positive definite.
+    It is not quasiconcave though. Take two points $p_1 = (1, 0, \dots, 0)$ and $p_2 = (0, \dots, 0, 1)$. 
+    Both have negative entropy zero. 
+    Take the superlevel set of zero, and check if their convex combination is contained there, $p_3 = p_1/2 + p_2/2$.
+    This has negative entropy $\log(1/2)<0$, and the entropy is not quasiconcave.
+    \item The variance, $\mathbf{var} x = \mathbf{E}(x - \mathbf{E}(x))^2$.
+    Rewriting the variance as 
+    \[
+        \mathbf{var} x = \mathbf{E}[x^2] - \mathbf{E}[x]^2 = p^T a^2 - (p^Ta)^2 
+    \]
+    This means that the Hessian is $H = - 2 a^T a \prec 0$. So the variance is concave as a function of the probabilities.
+    It is not quasiconvex. Take $p_1 = $(0,1) and $p_2=$(1,0). Both have zero variance but any convex combination hasn't.
 \end{enumerate}
