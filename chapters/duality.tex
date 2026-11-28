@@ -1,2 +1,103 @@
 \section{Duality}
-\section{Solved exercises}
+\subsection{Solved exercises}
+
+\subsubsection{CO: 5.3}
+\textbf{Express the dual of}
+\begin{align*}
+&\text{minimize} \quad c^T x \\
+&\text{subject to} \quad f(x) \leq 0    
+\end{align*}
+\textbf{with $c \neq 0$, in terms of the conjugate $f^*$. Explain why the problem you give is convex. We don't assume $f$ is convex.}
+The Lagrangian is
+\[
+    L(x, \lambda) = c^T x + \lambda f(x)
+\]
+The dual is
+\[
+    g(\lambda) = \inf_x L(x, \lambda) = \inf_x c^T x + \lambda f(x)
+\] 
+Now we can immediately say this is a convex problem (the dual problem), since the dual function is a pointwise infimum of affine functions, which means it is concave and maximimzing a concave function is a convex problem.
+We will show it for this particular problem for the sake of handling the convex conjugate though. 
+The dual function is $-\infty$ for $\lambda = 0$ and so we can add a constraint that $\lambda > 0$ which will be useful for the rest of the analysis.
+The conjugate $f^*$ is
+\[
+    f^*(x) = \sup_y x^Ty - f(y)
+\]
+By the rewriting the dual, we can see a conjugate hiding in there
+\[
+    g(\lambda) = -\sup_x -c^T x - \lambda f(x) = -\lambda f^*(-c/\lambda), \quad \lambda > 0. 
+\]
+Now, since $f^*$ is convex regardless of $f$ and $\lambda f^*(-c/\lambda)$ is the perspective, $g_p(x,\lambda) = \lambda f^*(x / \lambda)$, evaluated at $x = -c$, we can reformulate the problem as
+\[
+\operatorname{maximize} -g_p(x, \lambda),\quad x = -c, \quad \lambda > 0,
+\]
+or even cleaner
+\[
+\operatorname{minimize}_x g_p(x, -c), \quad \lambda > 0.
+\]
+Since the perspective operation preseves convexity, and convex functions remain convex when restricted to affine sets, this is a convex optimization problem.
+
+\subsubsection{CO: 5.9}
+\textbf{Suboptimality of a simple covering ellipsiod.}
+\begin{enumerate}[label=(\alph*)]
+    \item Show 
+    \[
+        X_\text{sim} = \left(\sum_{k=1}^{m}a_ka_k^T\right)
+    \] is feasible.
+    Following the hint we show that 
+    \[
+        X = \begin{bmatrix}
+            \sum_{k=1}^{m} a_ka_k^T & a_i\\ a_i^T & 1
+        \end{bmatrix} \succeq 0
+    \]
+    Writing out an inner product, we have
+    \begin{align*}
+        \begin{bmatrix}
+            \mathbf{x} \\ y 
+        \end{bmatrix}^T\begin{bmatrix}
+            \sum_{k=1}^{m} a_ka_k^T & a_i\\ a_i^T & 1
+        \end{bmatrix}\begin{bmatrix}
+            \mathbf{x}\\y 
+        \end{bmatrix} &= \mathbf{x}^T \left(\sum_{k=1}^{m} a_k a_k^T\right) \mathbf{x} + 2y \mathbf{x}^T a_i + y^2 \\
+                      &= \left(\sum_{k=1}^{m} (\mathbf{x}^Ta_k)^2\right) + 2y \mathbf{x}^T a_i + y^2 \\
+                      &= \left(\sum_{k=1, k \neq i}^{m} (\mathbf{x}^Ta_k)^2\right) + (\mathbf{x}^T a_i + y)^2 \geq 0
+    \end{align*}
+    Since $\mathbf{x}, y$ were completely arbitrary, we have $X \succeq 0$.
+    Now, given that both $X, \sum_{k=1}^{m} a_ka_k^T \succeq 0$ (the second is the first term in the last inequality above), we know from the appendix of \cite{boyd2004convex} that 
+    the Schur complement of $\sum_{k=1}^{m}a_ka_k^T$ in $X$ must be PSD as well which means
+    \[
+        1 - a_i^T \underbrace{\left(\sum_{k=1}^{m} a_k a_k^T\right)^{-1}}_{X_\text{sim}} a_i \geq 0,
+    \]
+    which is the feasibility condition.
+   
+    \item Produce a lower bound through the dual problem,
+    \[
+        \text{maximize } \log\det\left(\sum_{k=1}^{m}\lambda_i a_i a_i^T\right) - \boldsymbol{1}^T\lambda + n, \quad \lambda \succeq 0
+    \]
+    by restricting our attention to dual variables $\lambda = t\boldsymbol{1}, t \geq 0$. 
+    Find the optimal value of $t$ and evaluate the dual.
+    
+    Inserting this value of the dual variables we have
+    \begin{align*}
+          &\log\det \left( \sum_{k=1}^{m} t a_ia_i^T\right) - t\boldsymbol{1}^T\boldsymbol{1} + n \\
+        = &\log\det \left(\sum_{k=1}^{m} a_ia_i^T\right) + n \log t - m t + n 
+    \end{align*}
+    Maximizing means solving
+    \[
+        n/t - m = 0 \implies t = n/m.
+    \]
+    Finally, plugging it back in we get the lower bound
+    \[
+        p^* \geq \log\det \left(\sum_{k=1}^{m} a_ia_i^T\right) + n \log (n/m) 
+    \]
+    To see what this means for the volume, recall that the objective value $p$ is related to the volume as $V(O) = c_ne^{O/2}$ for objective function $f_0(X) = \log \det X^{-1}$.
+    Applying this transformation to both sides we get
+    \begin{align*}
+        c_n\operatorname{Vol}(\mathcal{E}^*) &\geq c_n\exp\left[\frac{\log\det \left(\sum_{k=1}^{m} a_ia_i^T\right) + n \log (n/m)}{2}\right]\\
+                                          &= c_n\exp(f_0(X_\text{sim})/2) (n/m)^{n/2}\\
+    \end{align*}
+    which leads to the bound
+    \[
+        \frac{\operatorname{Vol}(\mathcal{E}_\text{sim})}{\operatorname{Vol}(\mathcal{E}^*)} \leq (m/n)^{n/2}
+    \]
+\end{enumerate}
